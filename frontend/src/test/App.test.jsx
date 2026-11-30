@@ -4,7 +4,7 @@ import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../App";
 
-describe("Desktop shell navigation, same-page Q&A, Organic & Market pages", () => {
+describe("Landing page, 5-language shell navigation, Q&A, Organic & Market pages", () => {
   beforeEach(() => {
     window.localStorage.clear();
     window.speechSynthesis = {
@@ -137,16 +137,32 @@ describe("Desktop shell navigation, same-page Q&A, Organic & Market pages", () =
     });
   });
 
-  it("removes Demo tab, keeps Q&A on Home, and renders Market, Organic, Reminders, and Language", async () => {
+  it("renders landing page with 5 languages including English, enters workspace, and navigates all screens", async () => {
     const user = userEvent.setup();
     render(<App />);
 
+    // Initial load shows the Landing Page with 5 languages in header switcher
+    const landingLangGroup = screen.getByRole("group", { name: "மொழி" });
+    expect(within(landingLangGroup).getAllByRole("button")).toHaveLength(5);
+
+    // Switch Landing Page to English
+    await user.click(within(landingLangGroup).getByRole("button", { name: /English \(English\)/i }));
+    expect(window.localStorage.getItem("kk_language")).toBe("en");
+    expect(
+      screen.getByRole("heading", { level: 1, name: /Speak in your language/i })
+    ).toBeInTheDocument();
+
+    // Enter workspace from Landing Page CTA
+    const startButtons = screen.getAllByRole("button", { name: "Start asking" });
+    await user.click(startButtons[0]);
+
     const sidebarNav = screen.getByRole("navigation", { name: "Primary navigation" });
     expect(within(sidebarNav).getAllByRole("button")).toHaveLength(5);
-    expect(within(sidebarNav).queryByRole("button", { name: "டெமோ" })).not.toBeInTheDocument();
+    expect(within(sidebarNav).queryByRole("button", { name: "Demo" })).not.toBeInTheDocument();
 
-    // Switch language to Hindi from topbar
-    const topbarGroup = screen.getByRole("group", { name: "மொழி" });
+    // Switch language to Hindi from workspace topbar (all 5 languages shown)
+    const topbarGroup = screen.getByRole("group", { name: "Language" });
+    expect(within(topbarGroup).getAllByRole("button")).toHaveLength(5);
     await user.click(within(topbarGroup).getByRole("button", { name: /हिन्दी \(Hindi\)/i }));
     expect(window.localStorage.getItem("kk_language")).toBe("hi");
 
@@ -184,8 +200,16 @@ describe("Desktop shell navigation, same-page Q&A, Organic & Market pages", () =
     await user.click(within(main).getByRole("button", { name: "सेव करें" }));
     expect(await within(main).findByText("खाद डालना")).toBeInTheDocument();
 
-    // Navigate to Language page
+    // Navigate to Language page and confirm 5 language buttons render
     await user.click(within(sidebarNav).getByRole("button", { name: "भाषा" }));
     expect(await within(main).findByRole("heading", { name: "अपनी भाषा चुनें" })).toBeInTheDocument();
+    const langGroup = within(main).getByRole("group", { name: "अपनी भाषा चुनें" });
+    expect(within(langGroup).getAllByRole("button")).toHaveLength(5);
+
+    // Clicking sidebar brand returns to Landing Page
+    await user.click(screen.getAllByRole("button", { name: "प्रारंभ पृष्ठ" })[0]);
+    expect(
+      screen.getByRole("heading", { level: 1, name: /अपनी भाषा में बोलें/i })
+    ).toBeInTheDocument();
   });
 });

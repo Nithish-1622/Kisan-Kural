@@ -29,6 +29,7 @@ LANG_LABEL = {
     "mr": "Marathi (मराठी Devanagari script)",
     "hi": "Hindi (हिन्दी Devanagari script)",
     "bho": "Bhojpuri (Devanagari script)",
+    "en": "English (simple Indian English)",
 }
 
 

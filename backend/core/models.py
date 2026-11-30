@@ -3,7 +3,7 @@ from datetime import timedelta
 from django.db import models
 from django.utils import timezone
 
-LANGUAGES = [("ta", "Tamil"), ("mr", "Marathi"), ("hi", "Hindi"), ("bho", "Bhojpuri")]
+LANGUAGES = [("ta", "Tamil"), ("mr", "Marathi"), ("hi", "Hindi"), ("bho", "Bhojpuri"), ("en", "English")]
 INTENTS = [
     ("disease", "Crop disease"),
     ("price", "Mandi price"),

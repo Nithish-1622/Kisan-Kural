@@ -15,6 +15,7 @@ import {
   saveLanguage,
   saveLastAnswer,
 } from "./services/storage";
+import LandingScreen from "./screens/LandingScreen";
 import LanguageScreen from "./screens/LanguageScreen";
 import HomeScreen from "./screens/HomeScreen";
 import RemindersScreen from "./screens/RemindersScreen";
@@ -37,7 +38,7 @@ export default function App() {
   const initialSavedLang = getSavedLanguage();
   const [lang, setLang] = useState(initialSavedLang || "ta");
   const [hasSavedLang, setHasSavedLang] = useState(Boolean(initialSavedLang));
-  const [screen, setScreen] = useState("home");
+  const [screen, setScreen] = useState("landing");
   const [sarvamEnabled, setSarvamEnabled] = useState(false);
   const [healthReady, setHealthReady] = useState(false);
   const [fallbackActive, setFallbackActive] = useState(false);
@@ -88,6 +89,12 @@ export default function App() {
     setHasSavedLang(true);
     setGreetOnMount(true);
     setScreen("home");
+  };
+
+  const handleLandingLangChange = (code) => {
+    saveLanguage(code);
+    setLang(code);
+    setHasSavedLang(true);
   };
 
   const handleQuerySubmit = async ({
@@ -145,6 +152,22 @@ export default function App() {
       }
     } finally {
       setLoading(false);
+    }
+  };
+
+  const handleEnterApp = (targetScreen = "home", initialQuestion = "") => {
+    saveLanguage(lang);
+    setHasSavedLang(true);
+    setScreen(targetScreen);
+    if (initialQuestion) {
+      setGreetOnMount(false);
+      handleQuerySubmit({
+        transcript: initialQuestion,
+        confidence: 1.0,
+        attemptOverride: 1,
+      });
+    } else if (targetScreen === "home") {
+      setGreetOnMount(true);
     }
   };
 
@@ -219,21 +242,39 @@ export default function App() {
   const activeNavItem = navItems.find((item) => item.id === screen) || navItems[0];
   const TopbarIcon = activeNavItem.Icon;
 
+  if (screen === "landing") {
+    return (
+      <div className="landing-page-root">
+        <NatureBackdrop />
+        <LandingScreen
+          lang={lang}
+          onChangeLang={handleLandingLangChange}
+          onEnter={handleEnterApp}
+        />
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <NatureBackdrop />
 
       <aside className="desktop-sidebar" aria-label="Sidebar">
         <div>
-          <div className="sidebar-brand-card">
+          <button
+            type="button"
+            className="sidebar-brand-card sidebar-brand-btn"
+            aria-label={strings.landingHomeLink}
+            onClick={() => setScreen("landing")}
+          >
             <div className="sidebar-brand-emblem">
               <BrandEmblemIcon size={28} />
             </div>
-            <div>
+            <div style={{ textAlign: "left" }}>
               <h1 className="brand-title">{strings.appName}</h1>
               <span className="brand-sub">{currentLangMeta.native}</span>
             </div>
-          </div>
+          </button>
 
           <nav className="sidebar-nav" aria-label="Primary navigation">
             {navItems.map(({ id, label, Icon }) => (
@@ -312,12 +353,17 @@ export default function App() {
         </header>
 
         <header className="mobile-header">
-          <div className="mobile-brand-group">
+          <button
+            type="button"
+            className="mobile-brand-btn"
+            aria-label={strings.landingHomeLink}
+            onClick={() => setScreen("landing")}
+          >
             <span className="icon-badge">
               <BrandEmblemIcon size={22} />
             </span>
             <span className="brand-title">{strings.appName}</span>
-          </div>
+          </button>
           <button
             type="button"
             className="lang-pill"

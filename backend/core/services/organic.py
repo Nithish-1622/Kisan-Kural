@@ -17,7 +17,12 @@ def load_organic_guide():
 def _pick(field_map, lang):
     if not isinstance(field_map, dict):
         return field_map
-    return field_map.get(lang) or field_map.get("hi") or next(iter(field_map.values()), "")
+    return (
+        field_map.get(lang)
+        or field_map.get("en")
+        or field_map.get("hi")
+        or next(iter(field_map.values()), "")
+    )
 
 
 def get_organic_guide(lang="ta", category=None):

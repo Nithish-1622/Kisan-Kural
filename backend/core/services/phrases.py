@@ -1,13 +1,13 @@
-"""Localised reply templates for Tamil, Marathi, Hindi and Bhojpuri.
+"""Localised reply templates for Tamil, Marathi, Hindi, Bhojpuri and English.
 
 Every spoken reply ends with a question. Bhojpuri text is written in
 Devanagari and spoken with the Hindi voice.
 """
 
-SUPPORTED = ("ta", "mr", "hi", "bho")
+SUPPORTED = ("ta", "mr", "hi", "bho", "en")
 
 # Speech language codes (Sarvam / Web Speech). Bhojpuri uses Hindi speech.
-SPEECH_CODE = {"ta": "ta-IN", "mr": "mr-IN", "hi": "hi-IN", "bho": "hi-IN"}
+SPEECH_CODE = {"ta": "ta-IN", "mr": "mr-IN", "hi": "hi-IN", "bho": "hi-IN", "en": "en-IN"}
 
 P = {
     "closing": {
@@ -15,178 +15,204 @@ P = {
         "mr": "अजून काही प्रश्न आहे का?",
         "hi": "क्या कोई और सवाल है?",
         "bho": "अउरी कवनो सवाल बा का?",
+        "en": "Any other question?",
     },
     "greeting": {
         "ta": "வணக்கம், நான் கிசான் குரல். உங்களுக்கு என்ன கேள்வி கேட்கணும்?",
         "mr": "नमस्कार, मी किसान कुरल. तुम्हाला काय विचारायचं आहे?",
         "hi": "नमस्ते, मैं किसान कुरल हूँ. आपको क्या पूछना है?",
         "bho": "प्रणाम, हम किसान कुरल हईं. रउआ का पूछे के बा?",
+        "en": "Hello, I am Kisan Kural. What farming question do you want to ask?",
     },
     "label_line": {
         "ta": "மருந்து லேபிளைப் படிங்க, வேளாண் அலுவலரைக் கேளுங்க.",
         "mr": "कीटकनाशकाचे लेबल वाचा, कृषी अधिकाऱ्यांचा सल्ला घ्या.",
         "hi": "कीटनाशक का लेबल पढ़ें, कृषि अधिकारी से सलाह लें.",
         "bho": "दवाई के लेबल पढ़ीं, कृषि अधिकारी से सलाह लीं.",
+        "en": "Read the pesticide label carefully and consult your local agriculture officer.",
     },
     "disease_cause": {
         "ta": "இது {cause} ஆக இருக்கலாம்.",
         "mr": "हा बहुधा {cause} आहे.",
         "hi": "यह शायद {cause} है.",
         "bho": "ई शायद {cause} बा.",
+        "en": "This may be {cause}.",
     },
     "disease_describe": {
         "ta": "இலை எப்படி இருக்குன்னு சொல்லுங்க — புள்ளி, மஞ்சள், சுருள், ஓட்டை, வாடல்?",
         "mr": "पान कसं दिसतं ते सांगा — ठिपके, पिवळं, वळलेलं, छिद्र, सुकलेलं?",
         "hi": "पत्ता कैसा दिखता है बताइए — धब्बे, पीला, मुड़ा, छेद, मुरझाया?",
         "bho": "पतई कइसन लउकत बा बताईं — दाग, पियर, मुरकल, छेद, मुरझाइल?",
+        "en": "Please describe the leaf — spots, yellowing, curling, holes, or wilting?",
     },
     "confirm": {
         "ta": "நீங்க கேட்டது: “{t}”. நீங்க இது தான் கேட்டீங்களா?",
         "mr": "तुम्ही विचारलं: “{t}”. तुम्ही हेच विचारलं का?",
         "hi": "आपने पूछा: “{t}”. क्या आपने यही पूछा?",
         "bho": "रउआ पूछनी: “{t}”. का रउआ इहे पूछनी ह?",
+        "en": "You asked: “{t}”. Is that what you meant?",
     },
     "unclear": {
         "ta": "மன்னிக்கணும், புரியலை. நோய், விலை, வானிலை, நினைவூட்டல் — எதைப் பற்றி கேட்கணும்?",
         "mr": "माफ करा, समजलं नाही. रोग, भाव, हवामान की आठवण — कशाबद्दल विचारायचं आहे?",
         "hi": "माफ़ कीजिए, समझ नहीं आया. बीमारी, भाव, मौसम या रिमाइंडर — किस बारे में पूछना है?",
         "bho": "माफ करीं, समझ में ना आइल. रोग, भाव, मौसम कि याद — कवना बारे में पूछे के बा?",
+        "en": "Sorry, I did not understand. Do you want help with crop disease, mandi price, weather, or a reminder?",
     },
     "too_quiet": {
         "ta": "குரல் சரியா கேட்கலை. கொஞ்சம் சத்தமா பேசுங்க, இல்லைன்னா சத்தம் குறைஞ்சதும் மறுபடி சொல்றீங்களா?",
         "mr": "आवाज नीट ऐकू आला नाही. थोडं मोठ्याने बोला, किंवा गोंगाट कमी झाल्यावर परत सांगाल का?",
         "hi": "आवाज़ साफ़ नहीं आई. थोड़ा ज़ोर से बोलिए, या शोर कम होने पर फिर से बोलेंगे?",
         "bho": "आवाज साफ ना आइल. तनी जोर से बोलीं, ना त हल्ला कम भइला पर फेर से बोलब?",
+        "en": "I could not hear clearly. Please speak a little louder, or try again when it is quieter?",
     },
     "say_again": {
         "ta": "சரி, மறுபடி உங்க கேள்வியைச் சொல்றீங்களா?",
         "mr": "ठीक आहे, तुमचा प्रश्न परत सांगाल का?",
         "hi": "ठीक है, अपना सवाल फिर से बोलेंगे?",
         "bho": "ठीक बा, आपन सवाल फेर से बोलब?",
+        "en": "Okay, please ask your question again?",
     },
     "callback_offer": {
         "ta": "மன்னிக்கணும், சரியா புரியலை. எங்க நிபுணர் இரண்டு மணி நேரத்துக்குள்ள உங்களுக்கு போன் பண்ணட்டுமா?",
         "mr": "माफ करा, नीट समजलं नाही. आमचे तज्ज्ञ दोन तासांत तुम्हाला फोन करू का?",
         "hi": "माफ़ कीजिए, ठीक से समझ नहीं आया. क्या हमारे विशेषज्ञ दो घंटे में आपको फ़ोन करें?",
         "bho": "माफ करीं, ठीक से ना बुझाइल. का हमनी के जानकार दू घंटा में रउआ के फोन करस?",
+        "en": "Sorry, I still missed that. Would you like our farm advisor to call you back within two hours?",
     },
     "callback_done": {
         "ta": "சரி, இரண்டு மணி நேரத்துக்குள்ள {phone} எண்ணுக்கு போன் வரும். வேற ஏதாவது கேள்வி இருக்கா?",
         "mr": "ठीक आहे, दोन तासांत {phone} वर फोन येईल. अजून काही प्रश्न आहे का?",
         "hi": "ठीक है, दो घंटे में {phone} पर फ़ोन आएगा. क्या कोई और सवाल है?",
         "bho": "ठीक बा, दू घंटा में {phone} पर फोन आई. अउरी कवनो सवाल बा का?",
+        "en": "Okay, you will receive a call on {phone} within two hours. Any other question?",
     },
     "callback_scheduled": {
         "ta": "சரி, {when} மணிக்கு {phone} எண்ணுக்கு போன் வரும். வேற ஏதாவது கேள்வி இருக்கா?",
         "mr": "ठीक आहे, {when} वाजता {phone} वर फोन येईल. अजून काही प्रश्न आहे का?",
         "hi": "ठीक है, {when} बजे {phone} पर फ़ोन आएगा. क्या कोई और सवाल है?",
         "bho": "ठीक बा, {when} बजे {phone} पर फोन आई. अउरी कवनो सवाल बा का?",
+        "en": "Okay, we will call {phone} at {when}. Any other question?",
     },
     "ask_topic": {
         "ta": "மன்னிக்கணும். சரியான தலைப்பு எது — நோய், விலை, வானிலை, இல்லை நினைவூட்டல்?",
         "mr": "माफ करा. योग्य विषय कोणता — रोग, भाव, हवामान की आठवण?",
         "hi": "माफ़ कीजिए. सही विषय क्या है — बीमारी, भाव, मौसम या रिमाइंडर?",
         "bho": "माफ करीं. सही विषय का बा — रोग, भाव, मौसम कि याद?",
+        "en": "Sorry about that. Which topic do you want — crop disease, mandi price, weather, or reminder?",
     },
     "correction_saved": {
         "ta": "சரி, இனிமே இதை {topic} கேள்வியா எடுத்துக்கறேன்.",
         "mr": "ठीक आहे, आता हे {topic} म्हणून समजेन.",
         "hi": "ठीक है, अब से इसे {topic} समझूँगा.",
         "bho": "ठीक बा, अब से एकरा के {topic} बुझब.",
+        "en": "Got it, I will treat that as a {topic} question from now on.",
     },
     "price": {
         "ta": "இன்று {crop} விலை, ஒரு குவிண்டாலுக்கு: {list}.",
         "mr": "आजचा {crop} भाव, प्रति क्विंटल: {list}.",
         "hi": "आज {crop} का भाव, प्रति क्विंटल: {list}.",
         "bho": "आज {crop} के भाव, प्रति क्विंटल: {list}.",
+        "en": "Today's {crop} price per quintal: {list}.",
     },
     "price_no_data": {
         "ta": "{district} மண்டியில் இன்று {crop} விலை பதிவு கிடைக்கவில்லை.",
         "mr": "{district} बाजारात आज {crop} चा भाव नोंदवलेला नाही.",
         "hi": "{district} मंडी में आज {crop} का भाव दर्ज नहीं मिला.",
         "bho": "{district} मंडी में आज {crop} के भाव दर्ज नइखे मिलल.",
+        "en": "No live mandi price for {crop} was reported in {district} today.",
     },
     "demo_note": {
         "ta": "இது டெமோ தகவல்.",
         "mr": "ही डेमो माहिती आहे.",
         "hi": "यह डेमो जानकारी है.",
         "bho": "ई डेमो जानकारी बा.",
+        "en": "This is sample demo data.",
     },
     "weather_intro": {
         "ta": "{district} வானிலை.",
         "mr": "{district} हवामान.",
         "hi": "{district} का मौसम.",
         "bho": "{district} के मौसम.",
+        "en": "{district} weather.",
     },
     "weather_day": {
         "ta": "{label} {cond}, {tmax}° வரை, மழை {rain} மி.மீ.",
         "mr": "{label} {cond}, कमाल {tmax}°, पाऊस {rain} मि.मी.",
         "hi": "{label} {cond}, अधिकतम {tmax}°, बारिश {rain} मि.मी.",
         "bho": "{label} {cond}, {tmax}° तक, बरखा {rain} मि.मी.",
+        "en": "{label} {cond}, up to {tmax}°C, rain {rain} mm.",
     },
     "alert_rain": {
         "ta": "எச்சரிக்கை: கனமழை வரலாம், மருந்து தெளிக்காதீங்க, வடிகால் சரிபாருங்க.",
         "mr": "सावधान: मुसळधार पाऊस येऊ शकतो, फवारणी करू नका, पाण्याचा निचरा पाहा.",
         "hi": "चेतावनी: भारी बारिश हो सकती है, छिड़काव न करें, पानी निकासी देखें.",
         "bho": "सावधान: भारी बरखा हो सकेला, दवाई मत छिड़कीं, पानी निकासी देखीं.",
+        "en": "Alert: heavy rain is likely, avoid spraying and check field drainage.",
     },
     "alert_heat": {
         "ta": "எச்சரிக்கை: கடும் வெப்பம், மதியம் வயல் வேலை வேண்டாம், நிறைய தண்ணீர் குடிங்க.",
         "mr": "सावधान: कडक उष्णता, दुपारी शेतात काम टाळा, भरपूर पाणी प्या.",
         "hi": "चेतावनी: तेज़ गर्मी, दोपहर में खेत का काम न करें, पानी पीते रहें.",
         "bho": "सावधान: कड़ा गरमी बा, दुपहरिया में खेत में काम मत करीं, पानी पीयत रहीं.",
+        "en": "Alert: intense heat expected, avoid midday field work and stay hydrated.",
     },
     "reminder_saved": {
         "ta": "சரி, {date} {time} மணிக்கு “{task}” நினைவூட்டுவேன். அந்த நேரத்தில் உங்களுக்கு போன் பண்ணட்டுமா?",
         "mr": "ठीक आहे, {date} {time} वाजता “{task}” ची आठवण करून देईन. त्या वेळी तुम्हाला फोन करू का?",
         "hi": "ठीक है, {date} {time} बजे “{task}” याद दिलाऊँगा. क्या उस समय आपको फ़ोन करूँ?",
         "bho": "ठीक बा, {date} {time} बजे “{task}” याद दिलाइब. का ओह घरी रउआ के फोन करीं?",
+        "en": "Okay, I will remind you about “{task}” on {date} at {time}. Should we call you at that time?",
     },
     "safety": {
         "ta": "இது அவசரம். உடனே கிசான் கால் சென்டர் {cc} க்கு அழைங்க. உடம்பு சரியில்லைன்னா 108 க்கு அழைங்க.",
         "mr": "हे तातडीचं आहे. लगेच किसान कॉल सेंटर {cc} वर फोन करा. तब्येत बिघडली तर 108 वर फोन करा.",
         "hi": "यह ज़रूरी है. तुरंत किसान कॉल सेंटर {cc} पर फ़ोन करें. तबीयत बिगड़े तो 108 पर फ़ोन करें.",
         "bho": "ई जरूरी बा. तुरंते किसान कॉल सेंटर {cc} पर फोन करीं. तबियत खराब होखे त 108 पर फोन करीं.",
+        "en": "This is urgent. Please call Kisan Call Center {cc} immediately, or dial 108 if anyone feels unwell.",
     },
     "safety_question": {
         "ta": "இப்பவே கால் சென்டருக்கு அழைக்கட்டுமா?",
         "mr": "आत्ताच कॉल सेंटरला फोन लावू का?",
         "hi": "क्या अभी कॉल सेंटर को फ़ोन लगाऊँ?",
         "bho": "का अबहीं कॉल सेंटर के फोन लगाईं?",
+        "en": "Should I help connect you to the call center now?",
     },
     "photo_saved": {
         "ta": "படம் கிடைச்சுது, சேமிச்சுட்டேன்.",
         "mr": "फोटो मिळाला, जतन केला.",
         "hi": "फ़ोटो मिल गई, सेव कर ली.",
         "bho": "फोटो मिल गइल, रख लिहनी.",
+        "en": "Photo received and saved.",
     },
     "photo_seen": {
         "ta": "படத்தில் தெரிவது: {desc}.",
         "mr": "फोटोत दिसतंय: {desc}.",
         "hi": "फ़ोटो में दिख रहा है: {desc}.",
         "bho": "फोटो में लउकत बा: {desc}.",
+        "en": "Visible in the photo: {desc}.",
     },
 }
 
 DAY_WORDS = {
-    0: {"ta": "இன்று", "mr": "आज", "hi": "आज", "bho": "आज"},
-    1: {"ta": "நாளை", "mr": "उद्या", "hi": "कल", "bho": "काल्ह"},
-    2: {"ta": "நாளை மறுநாள்", "mr": "परवा", "hi": "परसों", "bho": "परसों"},
+    0: {"ta": "இன்று", "mr": "आज", "hi": "आज", "bho": "आज", "en": "Today"},
+    1: {"ta": "நாளை", "mr": "उद्या", "hi": "कल", "bho": "काल्ह", "en": "Tomorrow"},
+    2: {"ta": "நாளை மறுநாள்", "mr": "परवा", "hi": "परसों", "bho": "परसों", "en": "Day after tomorrow"},
 }
 
 PART_OF_DAY = {
-    "morning": {"ta": "காலை", "mr": "सकाळी", "hi": "सुबह", "bho": "भोरे"},
-    "afternoon": {"ta": "மதியம்", "mr": "दुपारी", "hi": "दोपहर", "bho": "दुपहरिया"},
-    "evening": {"ta": "மாலை", "mr": "संध्याकाळी", "hi": "शाम", "bho": "साँझ"},
-    "night": {"ta": "இரவு", "mr": "रात्री", "hi": "रात", "bho": "रात"},
+    "morning": {"ta": "காலை", "mr": "सकाळी", "hi": "सुबह", "bho": "भोरे", "en": "morning"},
+    "afternoon": {"ta": "மதியம்", "mr": "दुपारी", "hi": "दोपहर", "bho": "दुपहरिया", "en": "afternoon"},
+    "evening": {"ta": "மாலை", "mr": "संध्याकाळी", "hi": "शाम", "bho": "साँझ", "en": "evening"},
+    "night": {"ta": "இரவு", "mr": "रात्री", "hi": "रात", "bho": "रात", "en": "night"},
 }
 
 CONDITIONS = {
-    "sunny": {"ta": "வெயில்", "mr": "ऊन", "hi": "धूप", "bho": "घाम"},
-    "cloudy": {"ta": "மேகமூட்டம்", "mr": "ढगाळ", "hi": "बादल", "bho": "बादर"},
-    "light_rain": {"ta": "லேசான மழை", "mr": "हलका पाऊस", "hi": "हल्की बारिश", "bho": "हल्का बरखा"},
-    "heavy_rain": {"ta": "கனமழை", "mr": "मुसळधार पाऊस", "hi": "भारी बारिश", "bho": "भारी बरखा"},
-    "hot": {"ta": "கடும் வெயில்", "mr": "कडक ऊन", "hi": "तेज़ गर्मी", "bho": "कड़ा घाम"},
+    "sunny": {"ta": "வெயில்", "mr": "ऊन", "hi": "धूप", "bho": "घाम", "en": "Sunny"},
+    "cloudy": {"ta": "மேகமூட்டம்", "mr": "ढगाळ", "hi": "बादल", "bho": "बादर", "en": "Cloudy"},
+    "light_rain": {"ta": "லேசான மழை", "mr": "हलका पाऊस", "hi": "हल्की बारिश", "bho": "हल्का बरखा", "en": "Light rain"},
+    "heavy_rain": {"ta": "கனமழை", "mr": "मुसळधार पाऊस", "hi": "भारी बारिश", "bho": "भारी बरखा", "en": "Heavy rain"},
+    "hot": {"ta": "கடும் வெயில்", "mr": "कडक ऊन", "hi": "तेज़ गर्मी", "bho": "कड़ा घाम", "en": "Very hot"},
 }
 
 CROPS = {
@@ -273,10 +299,10 @@ PRICE_ONLY_CROP_KEYWORDS = {
 }
 
 TOPICS = {
-    "disease": {"ta": "பயிர் நோய்", "mr": "पीक रोग", "hi": "फसल रोग", "bho": "फसल रोग"},
-    "price": {"ta": "மண்டி விலை", "mr": "बाजार भाव", "hi": "मंडी भाव", "bho": "मंडी भाव"},
-    "weather": {"ta": "வானிலை", "mr": "हवामान", "hi": "मौसम", "bho": "मौसम"},
-    "reminder": {"ta": "நினைவூட்டல்", "mr": "आठवण", "hi": "रिमाइंडर", "bho": "याद"},
+    "disease": {"ta": "பயிர் நோய்", "mr": "पीक रोग", "hi": "फसल रोग", "bho": "फसल रोग", "en": "Crop disease"},
+    "price": {"ta": "மண்டி விலை", "mr": "बाजार भाव", "hi": "मंडी भाव", "bho": "मंडी भाव", "en": "Mandi price"},
+    "weather": {"ta": "வானிலை", "mr": "हवामान", "hi": "मौसम", "bho": "मौसम", "en": "Weather"},
+    "reminder": {"ta": "நினைவூட்டல்", "mr": "आठवण", "hi": "रिमाइंडर", "bho": "याद", "en": "Reminder"},
 }
 
 EXTRA_DISTRICTS = {
@@ -324,7 +350,7 @@ DISTRICT_KEYWORDS = {
     **{k: v["words"] for k, v in EXTRA_DISTRICTS.items()},
 }
 
-DEFAULT_DISTRICT = {"ta": "Coimbatore", "mr": "Nashik", "hi": "Patna", "bho": "Muzaffarpur"}
+DEFAULT_DISTRICT = {"ta": "Coimbatore", "mr": "Nashik", "hi": "Patna", "bho": "Muzaffarpur", "en": "Coimbatore"}
 
 
 def lang_or_default(lang):

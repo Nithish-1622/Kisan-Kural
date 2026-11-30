@@ -402,3 +402,53 @@ class QueryAndApiTests(TestCase):
         self.assertEqual(body2["intent"], "disease")
         self.assertNotIn("5 ml", body2["answer"])
         self.assertIn("வேளாண் அலுவலரைக்", body2["answer"])
+
+    def test_english_query_and_organic_guide_support(self):
+        # Disease query in English
+        resp_d = self.client.post(
+            "/api/query",
+            {"transcript": "yellow spots on tomato leaves", "confidence": 0.95, "language": "en"},
+            format="json",
+        )
+        self.assertEqual(resp_d.status_code, 200)
+        body_d = resp_d.json()
+        self.assertEqual(body_d["language"], "en")
+        self.assertEqual(body_d["intent"], "disease")
+        self.assertEqual(body_d["speech"]["speech_language"], "en-IN")
+        self.assertIn("early blight", body_d["answer"])
+
+        # Mandi price & weather in English
+        resp_p = self.client.post(
+            "/api/query",
+            {"transcript": "Coimbatore tomato rate", "confidence": 0.95, "language": "en"},
+            format="json",
+        )
+        self.assertEqual(resp_p.status_code, 200)
+        self.assertEqual(resp_p.json()["language"], "en")
+        self.assertIn("Tomato price per quintal", resp_p.json()["answer"])
+
+        resp_w = self.client.post(
+            "/api/query",
+            {"transcript": "Coimbatore weather forecast", "confidence": 0.95, "language": "en"},
+            format="json",
+        )
+        self.assertEqual(resp_w.status_code, 200)
+        self.assertIn("Coimbatore weather.", resp_w.json()["answer"])
+
+        # Reminder in English
+        resp_r = self.client.post(
+            "/api/query",
+            {"transcript": "Remind me tomorrow morning 7am to water tomato", "confidence": 0.95, "language": "en"},
+            format="json",
+        )
+        self.assertEqual(resp_r.status_code, 200)
+        self.assertEqual(resp_r.json()["intent"], "reminder")
+        self.assertIn("remind you", resp_r.json()["answer"].lower())
+
+        # Organic guide in English
+        org = self.client.get("/api/organic-guide?lang=en")
+        self.assertEqual(org.status_code, 200)
+        org_body = org.json()
+        self.assertEqual(org_body["language"], "en")
+        self.assertEqual(org_body["recipes"][0]["title"], "Jeevamrutham (Soil Booster)")
+        self.assertEqual(org_body["companions"][0]["crop_name"], "Tomato")
