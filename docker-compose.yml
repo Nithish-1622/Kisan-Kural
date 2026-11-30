@@ -1,0 +1,26 @@
+services:
+  backend:
+    build: ./backend
+    expose:
+      - "8000"
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-dev-kisan-kural-secret-key-change-me}
+      DEBUG: ${DEBUG:-1}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1,backend}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      WEATHER_API_KEY: ${WEATHER_API_KEY:-}
+      MANDI_API_KEY: ${MANDI_API_KEY:-}
+      VISION_API_KEY: ${VISION_API_KEY:-}
+      DATA_DIR: /app/data
+    volumes:
+      - backend_data:/app/data
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
+
+volumes:
+  backend_data:
