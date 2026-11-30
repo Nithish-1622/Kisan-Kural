@@ -1,0 +1,14 @@
+# Python / Django
+__pycache__/
+*.py[cod]
+*.sqlite3
+backend/data/
+.env
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
