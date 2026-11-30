@@ -1,0 +1,77 @@
+{
+  "_note": "Demo mandi data. Prices are rupees per quintal and vary a little by date so 'today' looks alive. Always marked demo: true in API responses.",
+  "districts": {
+    "Coimbatore": {
+      "state": "Tamil Nadu",
+      "default_crop": "tomato",
+      "base": {"tomato": 1800, "onion": 2600, "brinjal": 2200, "chilli": 3800, "paddy": 2350},
+      "mandis": [
+        {"name": "Coimbatore", "name_ta": "கோயம்புத்தூர்", "distance_km": 0, "factor": 1.0},
+        {"name": "Mettupalayam", "name_ta": "மேட்டுப்பாளையம்", "distance_km": 35, "factor": 0.96},
+        {"name": "Pollachi", "name_ta": "பொள்ளாச்சி", "distance_km": 40, "factor": 0.94},
+        {"name": "Tiruppur", "name_ta": "திருப்பூர்", "distance_km": 50, "factor": 1.02},
+        {"name": "Udumalpet", "name_ta": "உடுமலைப்பேட்டை", "distance_km": 70, "factor": 0.92}
+      ]
+    },
+    "Erode": {
+      "state": "Tamil Nadu",
+      "default_crop": "paddy",
+      "base": {"tomato": 1700, "onion": 2500, "brinjal": 2000, "chilli": 3600, "paddy": 2380},
+      "mandis": [
+        {"name": "Erode", "name_ta": "ஈரோடு", "distance_km": 0, "factor": 1.0},
+        {"name": "Bhavani", "name_ta": "பவானி", "distance_km": 15, "factor": 0.97},
+        {"name": "Perundurai", "name_ta": "பெருந்துறை", "distance_km": 20, "factor": 0.98},
+        {"name": "Gobichettipalayam", "name_ta": "கோபிசெட்டிபாளையம்", "distance_km": 38, "factor": 0.95},
+        {"name": "Sathyamangalam", "name_ta": "சத்தியமங்கலம்", "distance_km": 65, "factor": 0.93}
+      ]
+    },
+    "Salem": {
+      "state": "Tamil Nadu",
+      "default_crop": "tomato",
+      "base": {"tomato": 1600, "onion": 2550, "brinjal": 2100, "chilli": 3700, "paddy": 2320},
+      "mandis": [
+        {"name": "Salem", "name_ta": "சேலம்", "distance_km": 0, "factor": 1.0},
+        {"name": "Omalur", "name_ta": "ஓமலூர்", "distance_km": 20, "factor": 0.97},
+        {"name": "Rasipuram", "name_ta": "ராசிபுரம்", "distance_km": 30, "factor": 0.96},
+        {"name": "Mettur", "name_ta": "மேட்டூர்", "distance_km": 50, "factor": 0.94},
+        {"name": "Attur", "name_ta": "ஆத்தூர்", "distance_km": 52, "factor": 0.95}
+      ]
+    },
+    "Nashik": {
+      "state": "Maharashtra",
+      "default_crop": "onion",
+      "base": {"tomato": 1500, "onion": 2200, "brinjal": 1900, "chilli": 3400, "paddy": 2300},
+      "mandis": [
+        {"name": "Nashik", "name_mr": "नाशिक", "distance_km": 0, "factor": 1.0},
+        {"name": "Pimpalgaon Baswant", "name_mr": "पिंपळगाव बसवंत", "distance_km": 30, "factor": 1.03},
+        {"name": "Sinnar", "name_mr": "सिन्नर", "distance_km": 30, "factor": 0.96},
+        {"name": "Niphad", "name_mr": "निफाड", "distance_km": 40, "factor": 0.98},
+        {"name": "Lasalgaon", "name_mr": "लासलगाव", "distance_km": 55, "factor": 1.05}
+      ]
+    },
+    "Patna": {
+      "state": "Bihar",
+      "default_crop": "paddy",
+      "base": {"tomato": 1900, "onion": 2700, "brinjal": 1800, "chilli": 4000, "paddy": 2300},
+      "mandis": [
+        {"name": "Patna (Bazar Samiti)", "name_hi": "पटना (बाज़ार समिति)", "distance_km": 0, "factor": 1.0},
+        {"name": "Danapur", "name_hi": "दानापुर", "distance_km": 15, "factor": 0.98},
+        {"name": "Fatuha", "name_hi": "फतुहा", "distance_km": 25, "factor": 0.96},
+        {"name": "Masaurhi", "name_hi": "मसौढ़ी", "distance_km": 30, "factor": 0.95},
+        {"name": "Bihta", "name_hi": "बिहटा", "distance_km": 35, "factor": 0.97}
+      ]
+    },
+    "Muzaffarpur": {
+      "state": "Bihar",
+      "default_crop": "paddy",
+      "base": {"tomato": 1850, "onion": 2650, "brinjal": 1700, "chilli": 3900, "paddy": 2280},
+      "mandis": [
+        {"name": "Muzaffarpur", "name_hi": "मुज़फ़्फ़रपुर", "distance_km": 0, "factor": 1.0},
+        {"name": "Kanti", "name_hi": "कांटी", "distance_km": 15, "factor": 0.97},
+        {"name": "Sakra", "name_hi": "सकरा", "distance_km": 22, "factor": 0.95},
+        {"name": "Motipur", "name_hi": "मोतीपुर", "distance_km": 25, "factor": 0.96},
+        {"name": "Hajipur", "name_hi": "हाजीपुर", "distance_km": 55, "factor": 1.02}
+      ]
+    }
+  }
+}

@@ -1,0 +1,59 @@
+{
+  "_note": "Demo weather patterns. Day N uses pattern[(date ordinal + N) % 7]. Alerts: heavy rain when rain_mm >= 64.5 (IMD 'heavy'), heat when tmax_c >= 40.",
+  "districts": {
+    "Coimbatore": [
+      {"condition": "cloudy", "tmax_c": 29, "tmin_c": 21, "rain_mm": 4, "rain_chance": 50},
+      {"condition": "heavy_rain", "tmax_c": 26, "tmin_c": 20, "rain_mm": 78, "rain_chance": 90},
+      {"condition": "light_rain", "tmax_c": 27, "tmin_c": 20, "rain_mm": 12, "rain_chance": 70},
+      {"condition": "sunny", "tmax_c": 30, "tmin_c": 20, "rain_mm": 0, "rain_chance": 10},
+      {"condition": "cloudy", "tmax_c": 29, "tmin_c": 21, "rain_mm": 2, "rain_chance": 40},
+      {"condition": "light_rain", "tmax_c": 28, "tmin_c": 21, "rain_mm": 9, "rain_chance": 60},
+      {"condition": "sunny", "tmax_c": 31, "tmin_c": 20, "rain_mm": 0, "rain_chance": 5}
+    ],
+    "Erode": [
+      {"condition": "light_rain", "tmax_c": 30, "tmin_c": 22, "rain_mm": 10, "rain_chance": 60},
+      {"condition": "sunny", "tmax_c": 32, "tmin_c": 22, "rain_mm": 0, "rain_chance": 10},
+      {"condition": "heavy_rain", "tmax_c": 27, "tmin_c": 21, "rain_mm": 70, "rain_chance": 85},
+      {"condition": "cloudy", "tmax_c": 30, "tmin_c": 22, "rain_mm": 3, "rain_chance": 40},
+      {"condition": "sunny", "tmax_c": 32, "tmin_c": 21, "rain_mm": 0, "rain_chance": 5},
+      {"condition": "cloudy", "tmax_c": 31, "tmin_c": 22, "rain_mm": 1, "rain_chance": 30},
+      {"condition": "light_rain", "tmax_c": 29, "tmin_c": 22, "rain_mm": 14, "rain_chance": 65}
+    ],
+    "Salem": [
+      {"condition": "sunny", "tmax_c": 32, "tmin_c": 21, "rain_mm": 0, "rain_chance": 10},
+      {"condition": "hot", "tmax_c": 40, "tmin_c": 25, "rain_mm": 0, "rain_chance": 5},
+      {"condition": "cloudy", "tmax_c": 31, "tmin_c": 22, "rain_mm": 2, "rain_chance": 35},
+      {"condition": "light_rain", "tmax_c": 29, "tmin_c": 21, "rain_mm": 11, "rain_chance": 60},
+      {"condition": "sunny", "tmax_c": 33, "tmin_c": 21, "rain_mm": 0, "rain_chance": 10},
+      {"condition": "heavy_rain", "tmax_c": 27, "tmin_c": 21, "rain_mm": 66, "rain_chance": 80},
+      {"condition": "cloudy", "tmax_c": 30, "tmin_c": 21, "rain_mm": 3, "rain_chance": 40}
+    ],
+    "Nashik": [
+      {"condition": "sunny", "tmax_c": 30, "tmin_c": 13, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "sunny", "tmax_c": 31, "tmin_c": 14, "rain_mm": 0, "rain_chance": 5},
+      {"condition": "cloudy", "tmax_c": 29, "tmin_c": 15, "rain_mm": 0, "rain_chance": 15},
+      {"condition": "sunny", "tmax_c": 30, "tmin_c": 12, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "light_rain", "tmax_c": 27, "tmin_c": 16, "rain_mm": 5, "rain_chance": 45},
+      {"condition": "sunny", "tmax_c": 31, "tmin_c": 13, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "cloudy", "tmax_c": 29, "tmin_c": 14, "rain_mm": 0, "rain_chance": 20}
+    ],
+    "Patna": [
+      {"condition": "sunny", "tmax_c": 27, "tmin_c": 13, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "cloudy", "tmax_c": 25, "tmin_c": 14, "rain_mm": 0, "rain_chance": 15},
+      {"condition": "sunny", "tmax_c": 26, "tmin_c": 12, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "sunny", "tmax_c": 27, "tmin_c": 12, "rain_mm": 0, "rain_chance": 5},
+      {"condition": "light_rain", "tmax_c": 23, "tmin_c": 14, "rain_mm": 6, "rain_chance": 50},
+      {"condition": "cloudy", "tmax_c": 24, "tmin_c": 13, "rain_mm": 0, "rain_chance": 20},
+      {"condition": "sunny", "tmax_c": 26, "tmin_c": 11, "rain_mm": 0, "rain_chance": 0}
+    ],
+    "Muzaffarpur": [
+      {"condition": "cloudy", "tmax_c": 25, "tmin_c": 12, "rain_mm": 0, "rain_chance": 20},
+      {"condition": "sunny", "tmax_c": 26, "tmin_c": 11, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "sunny", "tmax_c": 26, "tmin_c": 12, "rain_mm": 0, "rain_chance": 5},
+      {"condition": "light_rain", "tmax_c": 22, "tmin_c": 13, "rain_mm": 7, "rain_chance": 55},
+      {"condition": "cloudy", "tmax_c": 24, "tmin_c": 12, "rain_mm": 0, "rain_chance": 25},
+      {"condition": "sunny", "tmax_c": 25, "tmin_c": 10, "rain_mm": 0, "rain_chance": 0},
+      {"condition": "sunny", "tmax_c": 26, "tmin_c": 11, "rain_mm": 0, "rain_chance": 0}
+    ]
+  }
+}
